@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Analytics & Power BI — Reviewer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f172a;
+    --navy2: #1e293b;
+    --teal: #0ea5e9;
+    --teal2: #38bdf8;
+    --gold: #f59e0b;
+    --mint: #10b981;
+    --rose: #f43f5e;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --card: #1e293b;
+    --border: #334155;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #0c2040 100%);
+    padding: 60px 40px 50px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(14,165,233,0.12) 0%, transparent 60%);
+  }
+  .hero-inner { position: relative; max-width: 900px; margin: 0 auto; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(14,165,233,0.15);
+    border: 1px solid rgba(14,165,233,0.4);
+    color: var(--teal2);
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, #e2e8f0 30%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .stat-chip {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .stat-chip strong {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--teal2);
+  }
+  .stat-chip span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* Nav */
+  .nav-bar {
+    background: #111827;
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .nav-bar::-webkit-scrollbar { height: 3px; }
+  .nav-bar::-webkit-scrollbar-thumb { background: var(--teal); }
+  .nav-list { display: inline-flex; gap: 0; }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 16px 18px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--teal2); border-bottom-color: var(--teal2); }
+
+  /* Main layout */
+  .container { max-width: 920px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* Section */
+  .section { display: none; animation: fadeUp 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Section title */
+  .sec-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .sec-desc { color: var(--muted); margin-bottom: 30px; font-size: 14px; }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(14,165,233,0.35); }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--teal2);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-title .num {
+    background: rgba(14,165,233,0.15);
+    color: var(--teal2);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    font-family: 'Syne', sans-serif;
+  }
+  .card p { color: var(--text); font-size: 14px; margin-bottom: 8px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* Grid cards */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px; }
+
+  /* Tag */
+  .tag {
+    display: inline-block;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    margin: 3px 3px 3px 0;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: 0.5px;
+  }
+  .tag-blue { background: rgba(14,165,233,0.15); color: #7dd3fc; border: 1px solid rgba(14,165,233,0.25); }
+  .tag-green { background: rgba(16,185,129,0.15); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.25); }
+  .tag-gold { background: rgba(245,158,11,0.15); color: #fcd34d; border: 1px solid rgba(245,158,11,0.25); }
+  .tag-rose { background: rgba(244,63,94,0.15); color: #fda4af; border: 1px solid rgba(244,63,94,0.25); }
+
+  /* List */
+  .ul { list-style: none; padding: 0; }
+  .ul li {
+    padding: 7px 0 7px 20px;
+    position: relative;
+    color: var(--text);
+    font-size: 14px;
+    border-bottom: 1px solid rgba(51,65,85,0.5);
+  }
+  .ul li:last-child { border-bottom: none; }
+  .ul li::before {
+    content: '›';
+    position: absolute;
+    left: 2px;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  /* Highlight box */
+  .highlight {
+    background: linear-gradient(135deg, rgba(14,165,233,0.08), rgba(14,165,233,0.03));
+    border-left: 3px solid var(--teal);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .highlight strong { color: var(--teal2); }
+
+  .highlight-gold {
+    background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(245,158,11,0.02));
+    border-left-color: var(--gold);
+  }
+  .highlight-gold strong { color: #fcd34d; }
+
+  .highlight-green {
+    background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(16,185,129,0.02));
+    border-left-color: var(--mint);
+  }
+  .highlight-green strong { color: #6ee7b7; }
+
+  .highlight-rose {
+    background: linear-gradient(135deg, rgba(244,63,94,0.08), rgba(244,63,94,0.02));
+    border-left-color: var(--rose);
+  }
+  .highlight-rose strong { color: #fda4af; }
+
+  /* Sub-heading */
+  h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin: 20px 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Step flow */
+  .steps { counter-reset: step; }
+  .step-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .step-num {
+    background: var(--teal);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-content { flex: 1; }
+  .step-content strong { color: var(--teal2); font-weight: 600; font-size: 14px; }
+  .step-content p { color: var(--muted); font-size: 13.5px; margin-top: 3px; }
+
+  /* Table */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 12px 0; }
+  .tbl th {
+    background: rgba(14,165,233,0.1);
+    color: var(--teal2);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .tbl td { padding: 9px 14px; border-bottom: 1px solid rgba(51,65,85,0.4); color: var(--text); vertical-align: top; }
+  .tbl tr:last-child td { border-bottom: none; }
+  .tbl tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* Quiz */
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 18px;
+  }
+  .quiz-q {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .quiz-q span {
+    background: rgba(14,165,233,0.2);
+    color: var(--teal2);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 8px;
+  }
+  .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text);
+    transition: all 0.15s;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .quiz-opt:hover { background: rgba(14,165,233,0.07); border-color: rgba(14,165,233,0.3); }
+  .quiz-opt.correct { background: rgba(16,185,129,0.15); border-color: var(--mint); color: #6ee7b7; }
+  .quiz-opt.wrong { background: rgba(244,63,94,0.1); border-color: var(--rose); color: #fda4af; }
+  .quiz-opt.disabled { pointer-events: none; opacity: 0.6; }
+  .quiz-feedback {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    display: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.03);
+    border-left: 3px solid var(--teal);
+  }
+
+  /* Progress bar */
+  .progress-bar { background: var(--border); border-radius: 10px; height: 4px; margin: 16px 0 0; }
+  .progress-fill { background: linear-gradient(90deg, var(--teal), var(--mint)); height: 100%; border-radius: 10px; transition: width 0.5s; }
+
+  .quiz-score {
+    text-align: center;
+    padding: 30px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-top: 24px;
+    display: none;
+  }
+  .quiz-score .big-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--teal2);
+  }
+  .quiz-score p { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .reset-btn {
+    background: rgba(14,165,233,0.15);
+    border: 1px solid rgba(14,165,233,0.4);
+    color: var(--teal2);
+    padding: 10px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    margin-top: 16px;
+    font-size: 13px;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover { background: rgba(14,165,233,0.25); }
+
+  /* Collapsible */
+  .collapsible { margin-bottom: 10px; }
+  .coll-btn {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s;
+    text-align: left;
+  }
+  .coll-btn:hover { border-color: rgba(14,165,233,0.35); background: rgba(30,41,59,0.8); }
+  .coll-btn.open { border-color: rgba(14,165,233,0.4); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .coll-btn .arrow { transition: transform 0.2s; color: var(--teal); font-size: 16px; }
+  .coll-btn.open .arrow { transform: rotate(90deg); }
+  .coll-body {
+    display: none;
+    background: rgba(15,23,42,0.6);
+    border: 1px solid rgba(14,165,233,0.25);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 16px 20px;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 32px; }
+    .container { padding: 24px 16px 60px; }
+    .nav-bar { padding: 0 16px; }
+    .hero-stats { gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">📊 University of the East — Caloocan Campus</div>
+    <h1>Data Analytics &amp; Power BI<br>Complete Reviewer</h1>
+    <p class="hero-sub">Prof. Dennis B. Gonzales · Exploratory Data Visualization</p>
+    <div class="hero-stats">
+      <div class="stat-chip"><strong>2</strong><span>Modules</span></div>
+      <div class="stat-chip"><strong>23</strong><span>Slides (Power BI)</span></div>
+      <div class="stat-chip"><strong>25</strong><span>Slides (Analytics)</span></div>
+      <div class="stat-chip"><strong>20</strong><span>Quiz Questions</span></div>
+    </div>
+  </div>
+</div>
+
+<nav class="nav-bar">
+  <div class="nav-list">
+    <button class="nav-btn active" onclick="showSection('overview')">Overview</button>
+    <button class="nav-btn" onclick="showSection('powerbi-basics')">Power BI Basics</button>
+    <button class="nav-btn" onclick="showSection('powerbi-components')">Components & Architecture</button>
+    <button class="nav-btn" onclick="showSection('powerbi-users')">Users & Connections</button>
+    <button class="nav-btn" onclick="showSection('data-analytics')">Data Analytics</button>
+    <button class="nav-btn" onclick="showSection('data-skills')">Data Skills</button>
+    <button class="nav-btn" onclick="showSection('frameworks')">Frameworks</button>
+    <button class="nav-btn" onclick="showSection('quiz')">Quiz</button>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- OVERVIEW -->
+  <div class="section active" id="overview">
+    <p class="sec-title">Course Overview</p>
+    <p class="sec-desc">Everything covered in both modules at a glance.</p>
+
+    <div class="card">
+      <div class="card-title">Course Outcomes</div>
+      <ul class="ul">
+        <li>Explain key challenges and concepts in Data Visualization using Power BI</li>
+        <li>Familiarization of the Power BI environment</li>
+        <li>Analysis of datasets and generation of data visualizations</li>
+        <li>Apply advanced integration technologies to implement data visualization</li>
+      </ul>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Module A — Power BI</div>
+        <ul class="ul">
+          <li>What is Power BI?</li>
+          <li>3 Platform types</li>
+          <li>Process flow & Why Power BI</li>
+          <li>History & Features</li>
+          <li>Components (7 key)</li>
+          <li>Architecture (3 phases)</li>
+          <li>Users, Data Sources & Pricing</li>
+          <li>Microsoft Fabric introduction</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Module B — Data Analytics</div>
+        <ul class="ul">
+          <li>Data Science vs. Data Analytics</li>
+          <li>Data Science in Business (5 uses)</li>
+          <li>Data Analytics in Business (4 uses)</li>
+          <li>Data Literacy</li>
+          <li>Data Ecosystem &amp; Lifecycle (8 steps)</li>
+          <li>Data Privacy &amp; Ethics</li>
+          <li>Data Integrity & Threats</li>
+          <li>7 Data Skills + How to Improve</li>
+          <li>Data-Driven Decision Framework</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <strong>Key Quote (Harvard Business School):</strong> "In this world of big data, basic data literacy—the ability to analyze, interpret, and even question data—is an increasingly valuable skill." — Prof. Janice Hammond
+    </div>
+  </div>
+
+  <!-- POWER BI BASICS -->
+  <div class="section" id="powerbi-basics">
+    <p class="sec-title">Power BI — Basics</p>
+    <p class="sec-desc">Definition, platforms, history, features, and why it matters.</p>
+
+    <div class="card">
+      <div class="card-title">What is Power BI?</div>
+      <p>Power BI is a <strong>cloud-based business analysis and intelligence service by Microsoft</strong>. It is a collection of business intelligence and data visualization tools — including software services, apps, and data connectors.</p>
+      <p>It allows users to import datasets for data visualization and analysis, creating sharable reports, dashboards, and apps. It is user-friendly with drag-and-drop features and self-service capabilities.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">3 Types of Power BI Platforms</div>
+      <div class="grid-2">
+        <div class="highlight">
+          <strong>Power BI Desktop</strong><br>A desktop application for report creation and data modeling.
+        </div>
+        <div class="highlight highlight-gold">
+          <strong>Power BI Service</strong><br>SaaS (Software as a Service) — view and share dashboards in the cloud.
+        </div>
+      </div>
+      <div class="highlight highlight-green">
+        <strong>Power BI Mobile</strong><br>Available for iOS and Android devices for on-the-go access.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">History of Power BI</div>
+      <div class="steps">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>2010</strong> — Ron George creates "Project Crescent" internally at Microsoft.</div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>July 11, 2011</strong> — Microsoft's initial release. Initially included Excel add-ins: Power Pivot, Power View, Power Query.</div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>September 2013</strong> — Microsoft renames "Project Crescent" to <strong>Power BI</strong> and launches for public use.</div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>July 24, 2015</strong> — First general public release. Advanced features added: natural language Q&amp;A, enterprise security, Power data gateways.</div></div>
+        <div class="step-item"><div class="step-num">5</div><div class="step-content"><strong>2019</strong> — Officially declared a <strong>leading BI tool</strong> by the Gartner Magic Quadrant for Analytics and Business Intelligence Platform.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Why Power BI? (Key Reasons)</div>
+      <ul class="ul">
+        <li><strong>Umbrella term</strong> — covers Power BI Services, Power BI Desktop, and Power BI Embedded (on Azure).</li>
+        <li><strong>Real-time analysis</strong> — direct connections to data sources; data updated to the latest second via data refreshing.</li>
+        <li><strong>Custom visualizations</strong> — access a custom visuals gallery with many categories and options.</li>
+        <li><strong>Quick Insights</strong> — quickly search for important insights and datasets within your data.</li>
+        <li><strong>Enterprise-ready</strong> — live or non-live connection to on-premises data sources (e.g., SQL Server) via secure data gateways.</li>
+        <li><strong>Connectivity</strong> — connects to SQL Server Analysis Services (SSAS), Microsoft Excel, and more.</li>
+        <li><strong>Modern technology</strong> — uses HTML 5.0, column store databases, cloud computing, and mobile apps; constantly updated.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Power BI Features (Full List)</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
+        <span class="tag tag-blue">Attractive/Custom Visualizations</span>
+        <span class="tag tag-blue">GetData / Data Sources</span>
+        <span class="tag tag-blue">Datasets</span>
+        <span class="tag tag-blue">Dashboards</span>
+        <span class="tag tag-blue">Filters</span>
+        <span class="tag tag-blue">Ad Hoc Analysis</span>
+        <span class="tag tag-blue">Reports / Ad Hoc Reporting</span>
+        <span class="tag tag-green">Trend Indicators</span>
+        <span class="tag tag-green">OLAP (Online Analytical Processing)</span>
+        <span class="tag tag-green">Navigation Pane</span>
+        <span class="tag tag-green">Natural Language Q&A Box</span>
+        <span class="tag tag-green">DAX Functions and Formulas</span>
+        <span class="tag tag-green">Office 365 App Launcher</span>
+        <span class="tag tag-gold">Content Packs</span>
+        <span class="tag tag-gold">Authoring Interactive Reports</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Power BI Pricing</div>
+      <table class="tbl">
+        <thead><tr><th>Plan</th><th>Price</th><th>Key Features</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-green">Power BI Desktop</span></td>
+            <td><strong>Free</strong></td>
+            <td>Data visualization, preparation, modeling, cleansing, publish reports to Service</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">Power BI Pro</span></td>
+            <td><strong>$9.99/user/month</strong></td>
+            <td>Data collaboration, 360° real-time dashboards, data governance, publish reports anywhere. 60-day free trial.</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-gold">Power BI Premium</span></td>
+            <td><strong>$4,995/month</strong></td>
+            <td>Dedicated storage resource and cloud computing facility</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">What is Microsoft Fabric?</div>
+      <p>Microsoft Fabric is Microsoft and Azure Data's new <strong>unified data analytics platform</strong> that gathers a range of data toolsets under a single umbrella.</p>
+      <div class="highlight highlight-gold">
+        <strong>Goal:</strong> Enable business and data professionals to unlock the potential of their data for the era of Artificial Intelligence. Making analytics accessible to everyone — not just data scientists.
+      </div>
+      <p style="margin-top:10px; font-size:13px; color: var(--muted);">Access via: <code style="color:#7dd3fc;">https://app.fabric.microsoft.com/home</code> using your UE Account → Look for Power BI → My Workspace → NEW → Semantic Model → Upload CSV</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Companies Using Power BI</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <span class="tag tag-blue">DELL</span>
+        <span class="tag tag-blue">Capgemini</span>
+        <span class="tag tag-blue">Nuevora</span>
+        <span class="tag tag-blue">Accenture</span>
+        <span class="tag tag-blue">Agile BI</span>
+        <span class="tag tag-blue">Data Bear</span>
+        <span class="tag tag-blue">Acuity Training</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPONENTS & ARCHITECTURE -->
+  <div class="section" id="powerbi-components">
+    <p class="sec-title">Components &amp; Architecture</p>
+    <p class="sec-desc">Power BI's building blocks and how its architecture processes data.</p>
+
+    <div class="card">
+      <div class="card-title">Power BI Components — Full Set</div>
+
+      <div class="collapsible">
+        <button class="coll-btn" onclick="toggleColl(this)"><span>⚙️ Power Query</span><span class="arrow">›</span></button>
+        <div class="coll-body">Used to <strong>access, search, and transform data</strong> from public or local/internal data sources.</div>
+      </div>
+
+      <div class="collapsible">
+        <button class="coll-btn" onclick="toggleColl(this)"><span>📐 Power Pivot</span><span class="arrow">›</span></button>
+        <div class="coll-body">Provides tools to <strong>model data</strong> from in-memory data sources to use it for analytics.</div>
+      </div>
+
+      <div class="collapsible">
+        <button class="coll-btn" onclick="toggleColl(this)"><span>📊 Power View</span><span class="arrow">›</span></button>
+        <div class="coll-body">Has tools to <strong>graphically represent data using visuals</strong> for analysis purposes.</div>
+      </div>
+
+      <div class="collapsible">
+        <button class="coll-btn" onclick="toggleColl(this)"><span>🗺️ Power Map</span><span class="arrow">›</span></button>
+        <div class="coll-body">Visualizes <strong>Geo-spatial data</strong> in a 3D model on a map. Maps can be used in Power BI reports.</div>
+      </div>
+
+      <div class="collapsible">
+        <button class="coll-btn" onclick="toggleColl(this)"><span>💻 Power BI Desktop</span><span class="arrow">›</span></button>
+        <div class="coll-body">Companion development tool for Power View, Power Query, and Power Pivot. Allows importing data, preparing/transforming it, and creating reports through visualizations.</div>
+      </div>
+
+      <div class="collapsible">
+        <button class="coll-btn" onclick="toggleColl(this)"><span>🌐 Power BI Website</span><span class="arrow">›</span></button>
+        <div class="coll-body">Web platform to <strong>view and share Power BI apps</strong> or solutions. Create dashboards from reports, share dashboards with other users, and slice/dice data within reports.</div>
+      </div>
+
+      <div class="collapsible">
+        <button class="coll-btn" onclick="toggleColl(this)"><span>☁️ Power Service</span><span class="arrow">›</span></button>
+        <div class="coll-body">Enables <strong>sharing of workbooks and data views</strong> with other users. Data refreshes at regular intervals from on-premises or cloud-based sources.</div>
+      </div>
+
+      <div class="collapsible">
+        <button class="coll-btn" onclick="toggleColl(this)"><span>❓ Power Q&amp;A</span><span class="arrow">›</span></button>
+        <div class="coll-body">Search for data or discover insights by <strong>entering queries in natural language</strong>. Instantly understands queries and returns relevant results.</div>
+      </div>
+
+      <div class="collapsible">
+        <button class="coll-btn" onclick="toggleColl(this)"><span>📱 Power BI Mobile Apps</span><span class="arrow">›</span></button>
+        <div class="coll-body">View and interact with published reports and dashboards on mobile. Supports <strong>Android, Windows, and iOS</strong> devices.</div>
+      </div>
+
+      <div class="collapsible">
+        <button class="coll-btn" onclick="toggleColl(this)"><span>🗂️ Data Catalog</span><span class="arrow">›</span></button>
+        <div class="coll-body">Offers capability to <strong>search and reuse queries</strong>.</div>
+      </div>
+
+      <div class="collapsible">
+        <button class="coll-btn" onclick="toggleColl(this)"><span>🔄 Data Management Gateway</span><span class="arrow">›</span></button>
+        <div class="coll-body">Manages <strong>periodic data refreshes, data feed viewing, and table exposing</strong>.</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="card-title">Power BI Architecture — 3 Phases</div>
+      <div class="steps">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Data Integration</strong>
+            <p>Power BI imports data from different sources/formats. Extracts and converts data into a standard format. Stores integrated data in a <em>staging area</em>.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Data Processing (ETL)</strong>
+            <p>Raw data is cleansed — removing redundant values, etc. Business rules are applied, transforming data according to business needs. Transformed data is loaded into <em>data warehouses</em>. This completes the full ETL (Extract, Transform, Load) process.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>Data Presentation</strong>
+            <p>Processed data moves from the warehouse to Power BI platforms (Desktop, Service, Mobile) to create reports, dashboards, and scorecards. Reports can be published to the web or mobile apps for sharing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USERS & CONNECTIONS -->
+  <div class="section" id="powerbi-users">
+    <p class="sec-title">Users &amp; Data Connections</p>
+    <p class="sec-desc">The four user types in Power BI and all supported data sources.</p>
+
+    <div class="card">
+      <div class="card-title">4 Types of Power BI Users</div>
+      <table class="tbl">
+        <thead><tr><th>User Type</th><th>Role & Responsibilities</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-blue">Analysts</span></td>
+            <td>Develop reports, dashboards, and data models. Extract data from various sources, create common datasets, cleanse/prepare data, conduct analysis to discover valuable insights.</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-green">Business Users</span></td>
+            <td>Study and consume reports/dashboards. Remain updated with latest information for decision-making. Can set alert notifications for data changes or abnormalities.</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-gold">IT Professionals</span></td>
+            <td>Ensure scalability, availability, and security of data. Centrally manage all Power BI services and users.</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-rose">Developers</span></td>
+            <td>Create custom visuals, embed Power BI into other applications, create reports, and handle all technical work.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Data Connections in Power BI</div>
+      <p style="margin-bottom:14px; font-size:14px;">You can connect to cloud-based sources, on-premises data sources (via gateways), online services, and direct connections.</p>
+
+      <h3>File Sources</h3>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;">
+        <span class="tag tag-blue">Excel</span><span class="tag tag-blue">Text/CSV</span><span class="tag tag-blue">XML</span><span class="tag tag-blue">PDF</span><span class="tag tag-blue">JSON</span><span class="tag tag-blue">Folder</span><span class="tag tag-blue">SharePoint</span>
+      </div>
+
+      <h3>Database Sources</h3>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;">
+        <span class="tag tag-green">SQL Server</span><span class="tag tag-green">Access</span><span class="tag tag-green">Oracle</span><span class="tag tag-green">SAP HANA</span><span class="tag tag-green">IBM</span><span class="tag tag-green">MySQL</span><span class="tag tag-green">Teradata</span><span class="tag tag-green">Impala</span><span class="tag tag-green">Amazon Redshift</span><span class="tag tag-green">Google BigQuery</span>
+      </div>
+
+      <h3>Power BI Sources</h3>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;">
+        <span class="tag tag-teal" style="background:rgba(14,165,233,0.15);color:#7dd3fc;border:1px solid rgba(14,165,233,0.25);">Power BI Datasets</span>
+        <span class="tag tag-teal" style="background:rgba(14,165,233,0.15);color:#7dd3fc;border:1px solid rgba(14,165,233,0.25);">Power BI Dataflows</span>
+      </div>
+
+      <h3>Azure Sources</h3>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;">
+        <span class="tag tag-gold">Azure SQL</span><span class="tag tag-gold">Azure SQL Data Warehouse</span><span class="tag tag-gold">Azure Analysis Services</span><span class="tag tag-gold">Azure Data Lake</span><span class="tag tag-gold">Azure Cosmos DB</span>
+      </div>
+
+      <h3>Online Services</h3>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;">
+        <span class="tag tag-rose">Salesforce</span><span class="tag tag-rose">Azure DevOps</span><span class="tag tag-rose">Google Analytics</span><span class="tag tag-rose">Adobe Analytics</span><span class="tag tag-rose">Dynamics 365</span><span class="tag tag-rose">Facebook</span><span class="tag tag-rose">GitHub</span>
+      </div>
+
+      <h3>Other Sources</h3>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <span class="tag tag-blue">Python Script</span><span class="tag tag-blue">R Script</span><span class="tag tag-blue">Web</span><span class="tag tag-blue">Spark</span><span class="tag tag-blue">Hadoop (HDFS)</span><span class="tag tag-blue">ODBC</span><span class="tag tag-blue">OLE DB</span><span class="tag tag-blue">Active Directory</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATA ANALYTICS -->
+  <div class="section" id="data-analytics">
+    <p class="sec-title">Data Analytics — Module 0</p>
+    <p class="sec-desc">Introduction to data analytics, data science, literacy, ecosystem, privacy, and integrity.</p>
+
+    <div class="card">
+      <div class="card-title">Data Science vs. Data Analytics</div>
+      <table class="tbl">
+        <thead><tr><th>Aspect</th><th>Data Science</th><th>Data Analytics</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Definition</strong></td>
+            <td>Building, cleaning, and structuring datasets to analyze and extract meaning.</td>
+            <td>The process and practice of analyzing data to answer questions, extract insights, and identify trends.</td>
+          </tr>
+          <tr>
+            <td><strong>Relationship</strong></td>
+            <td>A <em>precursor</em> to data analytics — prepares the data.</td>
+            <td>Uses the structured data from data science.</td>
+          </tr>
+          <tr>
+            <td><strong>Focus</strong></td>
+            <td>Collect, organize, maintain data; write algorithms for large-scale analysis.</td>
+            <td>Extract meaningful insights to inform strategy and reach objectives.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Data Science in Business — 5 Uses</div>
+      <div class="steps">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Gain Customer Insights</strong><p>Reveals customer habits, demographics, preferences, and aspirations. Used to improve user experiences and retargeting efforts.</p></div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Increase Security</strong><p>Machine-learning algorithms can detect bank fraud faster and with greater accuracy than humans due to high data volumes.</p></div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Inform Internal Finances</strong><p>Financial teams create reports, generate forecasts, and analyze financial trends including cash flows, assets, and debts.</p></div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>Streamline Manufacturing</strong><p>Algorithms process high volumes of production data to drive cost-saving improvements when data volume is too high for humans.</p></div></div>
+        <div class="step-item"><div class="step-num">5</div><div class="step-content"><strong>Predict Future Market Trends</strong><p>Collecting/analyzing data on a large scale helps identify emerging market trends and enables proactive business decisions.</p></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Data Analytics in Business — 4 Uses</div>
+      <div class="steps">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Budgeting and Forecasting</strong><p>Assessing historical revenue, sales, and costs alongside future goals to identify the budget and investments required.</p></div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Risk Management</strong><p>Understanding the likelihood and expense of business risks to make cost-effective mitigation recommendations.</p></div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Marketing and Sales</strong><p>Analyzing metrics like lead-to-customer conversion rate to identify how many leads are needed to fill the sales pipeline.</p></div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>Product Development (R&D)</strong><p>Using past customer reactions to product features to guide future product design and user experience.</p></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Data Ecosystem &amp; Lifecycle</div>
+      <div class="highlight">
+        <strong>Data Ecosystem:</strong> The programming languages, packages, algorithms, cloud-computing services, and general infrastructure an organization uses to collect, store, analyze, and leverage data. Every organization has a unique data ecosystem.
+      </div>
+      <div class="highlight highlight-gold">
+        <strong>Data Lifecycle (8 Steps — described as a cycle):</strong>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+        <span class="tag tag-blue">1. Generation</span>
+        <span class="tag tag-green">2. Collection</span>
+        <span class="tag tag-gold">3. Processing</span>
+        <span class="tag tag-rose">4. Storage</span>
+        <span class="tag tag-blue">5. Management</span>
+        <span class="tag tag-green">6. Analysis</span>
+        <span class="tag tag-gold">7. Visualization</span>
+        <span class="tag tag-rose">8. Interpretation</span>
+      </div>
+      <p style="margin-top:12px; font-size:13px; color:var(--muted);">The final step feeds back into the first, as lessons learned from one project inform the next.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Data Privacy &amp; Ethics</div>
+      <p><strong>Data Privacy</strong> (also: information privacy) — a subcategory of data protection encompassing the ethical and legal obligation to protect access to <strong>Personally Identifiable Information (PII)</strong>.</p>
+      <div class="highlight highlight-rose" style="margin:14px 0;">
+        <strong>Examples of PII:</strong> Full name, address, Social Security number, passport number.
+      </div>
+      <h3>3 Key Questions of Data Privacy (Harvard — Prof. Dustin Tingley)</h3>
+      <ul class="ul">
+        <li>What data is collected?</li>
+        <li>How is the data stored?</li>
+        <li>Who can access the data?</li>
+      </ul>
+      <div class="highlight" style="margin-top:14px;">
+        <strong>Core Principle:</strong> An individual's consent is necessary to collect, store, and use their personal information. Data handlers must be transparent and must ensure their use of data doesn't cause <em>disparate impact</em> (harm to an individual or group) — which is unlawful.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Data Integrity</div>
+      <p><strong>Data integrity</strong> is the accuracy, completeness, and quality of data as it's maintained over time and across formats.</p>
+      <h3>4 Threats to Data Integrity</h3>
+      <ul class="ul">
+        <li><strong>Human Error</strong> — e.g., accidentally deleting a row in a spreadsheet.</li>
+        <li><strong>Inconsistencies Across Formats</strong> — e.g., Excel cell references not working in a different format.</li>
+        <li><strong>Collection Error</strong> — inaccurate or incomplete data collected, creating an incomplete picture.</li>
+        <li><strong>Cybersecurity / Internal Privacy Breaches</strong> — hacking or malicious internal employee actions.</li>
+      </ul>
+      <div class="highlight highlight-green" style="margin-top:14px;">
+        <strong>Maintenance:</strong> Diligently check for errors in collection, formatting, and analysis phases; monitor for breaches; educate your team.
+      </div>
+    </div>
+  </div>
+
+  <!-- DATA SKILLS -->
+  <div class="section" id="data-skills">
+    <p class="sec-title">7 Data &amp; Analytics Skills</p>
+    <p class="sec-desc">Core competencies and how to develop them.</p>
+
+    <div class="card">
+      <div class="card-title"><span class="num">1</span> Critical Thinking</div>
+      <p>Essential for thinking critically about data challenges and solutions. Every decision data scientists make — from assessing data source quality to evaluating algorithm success — is built on critical thinking.</p>
+      <div class="highlight">"Data science is a discipline that's built on a foundation of critical thinking." — Prof. Tingley, Harvard</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="num">2</span> Hypothesis Formation and Testing</div>
+      <p>At the heart of data and analytics is answering questions. A hypothesis is a proposed explanation that must be formed <em>before</em> analysis takes place.</p>
+      <div class="highlight highlight-gold"><strong>Example Hypothesis:</strong> "I predict that a person's likelihood of recommending our product is directly proportional to their reported satisfaction with the product." — You then prove or disprove it through analysis.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="num">3</span> Data Wrangling</div>
+      <p>The process of <strong>cleaning raw data in preparation for analysis</strong>. Involves identifying and resolving mistakes, filling in missing data, and organizing/transferring it into an easily understandable format. Leads to a more efficient and organized analysis process.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="num">4</span> Mathematical Ability</div>
+      <p>Strong math skills become increasingly important with more complex analyses. Key areas include:</p>
+      <ul class="ul">
+        <li>Statistics &amp; Probability</li>
+        <li>Linear Algebra</li>
+        <li>Multivariable Calculus</li>
+      </ul>
+      <p style="margin-top:10px; font-size:13.5px; color:var(--muted);">Note: Even non-analysts benefit from a basic understanding of statistics.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="num">5</span> Data Visualization</div>
+      <p>Transform raw data into compelling visuals that tell a story. Popular techniques include pie charts, bar charts, and histograms.</p>
+      <h3>Popular Data Visualization Tools</h3>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <span class="tag tag-blue">Microsoft Excel</span>
+        <span class="tag tag-blue">Power BI</span>
+        <span class="tag tag-green">Google Charts</span>
+        <span class="tag tag-green">Tableau</span>
+        <span class="tag tag-gold">Zoho Analytics</span>
+        <span class="tag tag-gold">Data Wrapper</span>
+        <span class="tag tag-rose">Infogram</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="num">6</span> Programming</div>
+      <p>Programming languages like <strong>Python</strong> and <strong>R</strong> solve complex statistical problems. Database querying languages like <strong>SQL</strong> help extract and change data in a database. Note: Programming is valuable but not essential for beginners — focus first on analysis and visualization.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="num">7</span> Machine Learning</div>
+      <p>The use of computer algorithms that automatically learn from and adapt in response to data. Business applications include:</p>
+      <ul class="ul">
+        <li>Risk management</li>
+        <li>Performance analysis</li>
+        <li>Trading</li>
+        <li>Automation</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-top:28px;">
+      <div class="card-title">6 Ways to Improve Your Skills</div>
+      <div class="steps">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Embrace the Challenge</strong><p>Confront mental barriers about learning data skills. Combine business intuition with data science knowledge.</p></div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Consider Opposing Viewpoints</strong><p>Engage with opposing perspectives to expand viewpoint, combat bias, and practice analytical skills. Consider all possible interpretations of data.</p></div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Play Games or Brain Teasers</strong><p>Crossword puzzles, riddles, mystery novels, Sudoku, and logic puzzles build analytical thinking. Try one daily.</p></div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>Learn From Real-World Examples</strong><p>Explore how other business professionals use data to solve problems, imagine their scenarios, and evaluate impact.</p></div></div>
+        <div class="step-item"><div class="step-num">5</div><div class="step-content"><strong>Find a Community</strong><p>Online forums, social media, affinity groups, or learning cohorts provide motivating, supportive environments for growth.</p></div></div>
+        <div class="step-item"><div class="step-num">6</div><div class="step-content"><strong>Engage with and Ask Big Questions</strong><p>Ask: What am I hoping to understand? What story is this data telling? What if [variable] changed? How can I further analyze to get answers?</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRAMEWORKS -->
+  <div class="section" id="frameworks">
+    <p class="sec-title">Frameworks &amp; Key Concepts</p>
+    <p class="sec-desc">The data-driven decision-making framework and process flow of Power BI.</p>
+
+    <div class="card">
+      <div class="card-title">Data-Driven Decision-Making Framework (Harvard — Data Science for Business)</div>
+      <div class="steps">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Understand the Business Problem</strong><p>What are you looking to understand or accomplish?</p></div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Wrangle Data</strong><p>Clean, validate, and organize the data.</p></div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Create Visualizations</strong><p>Present the data in a way that shows trends and relationships of interest.</p></div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>Generate Hypotheses</strong><p>Formulate predictions based on emerging trends.</p></div></div>
+        <div class="step-item"><div class="step-num">5</div><div class="step-content"><strong>Conduct Analysis</strong><p>Run statistical tests to determine if your hypotheses are correct.</p></div></div>
+        <div class="step-item"><div class="step-num">6</div><div class="step-content"><strong>Communicate Results</strong><p>Present your findings in the context of the original business problem.</p></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Process Flow of Power BI</div>
+      <div class="highlight">
+        <strong>Flow:</strong> Data Sources → Power Query (Get &amp; Transform) → Power Pivot (Data Model) → Power View/Map (Visualizations) → Power BI Service (Share &amp; Collaborate) → Mobile / Web
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Data Literacy Summary</div>
+      <p>Data literacy is the ability to <strong>analyze, interpret, and question data</strong>. It is increasingly valuable in every industry. Data-literate professionals can:</p>
+      <ul class="ul">
+        <li>Support decisions with data</li>
+        <li>Learn more about customers</li>
+        <li>Predict future trends</li>
+        <li>Drive systemic change for social good</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Process Flow: Using Microsoft Fabric / Power BI Cloud</div>
+      <div class="steps">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Go to</strong> <code style="color:#7dd3fc; font-size:12px;">https://app.fabric.microsoft.com/home</code> using your UE Account.</div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Look for Power BI</strong> in the navigation panel.</div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Click "My Workspace"</strong> in the left panel.</div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>Click NEW</strong> → select Semantic Model → click CSV → Connection Setting: Upload File → Browse → Create.</div></div>
+        <div class="step-item"><div class="step-num">5</div><div class="step-content"><strong>Check My Workspace</strong> for your semantic model (refresh if not visible).</div></div>
+        <div class="step-item"><div class="step-num">6</div><div class="step-content"><strong>Auto-create report:</strong> Hover over the file → click triple ellipses (...) → auto_create report → View report after generation.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section" id="quiz">
+    <p class="sec-title">Quiz — 20 Questions</p>
+    <p class="sec-desc">Test your knowledge of both modules. Click an option to see if you're correct.</p>
+
+    <div id="quiz-container"></div>
+    <div class="quiz-score" id="quiz-score">
+      <div class="big-num" id="score-num">0/20</div>
+      <p id="score-msg"></p>
+      <button class="reset-btn" onclick="resetQuiz()">↺ Try Again</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const quizData = [
+  { q: "What is Power BI?", opts: ["A database management system by Oracle","A cloud-based business analysis and intelligence service by Microsoft","A programming language for data analysis","An open-source data visualization framework"], ans: 1, exp: "Power BI is a cloud-based business analysis and intelligence service by Microsoft — a collection of BI and data visualization tools." },
+  { q: "Which of the following is NOT one of the three Power BI platform types?", opts: ["Power BI Desktop","Power BI Server","Power BI Service","Power BI Mobile"], ans: 1, exp: "The 3 types are Power BI Desktop (desktop app), Power BI Service (SaaS), and Power BI Mobile (iOS/Android). 'Power BI Server' is not one of them." },
+  { q: "Who originally created Power BI and what was it first called?", opts: ["Bill Gates — 'Project Data'","Ron George — 'Project Crescent'","Satya Nadella — 'Project Insight'","Jeff Bezos — 'Project Azure'"], ans: 1, exp: "Power BI was originally designed by Ron George in 2010 and released as 'Project Crescent'. Microsoft renamed it to Power BI in September 2013." },
+  { q: "In what year was Power BI's first general public release?", opts: ["2011","2013","2014","2015"], ans: 3, exp: "Power BI's first general public release was on July 24th, 2015." },
+  { q: "Which Power BI component is used to access, search, and transform data from data sources?", opts: ["Power Pivot","Power Query","Power View","Power Map"], ans: 1, exp: "Power Query is used to access, search and transform data from public or local/internal data sources." },
+  { q: "What are the 3 phases of Power BI Architecture?", opts: ["Import, Model, Publish","Collect, Analyze, Share","Data Integration, Data Processing, Data Presentation","ETL, Visualization, Reporting"], ans: 2, exp: "The 3 phases are: (1) Data Integration, (2) Data Processing (ETL), and (3) Data Presentation." },
+  { q: "In Power BI pricing, how much does Power BI Pro cost?", opts: ["Free","$4.99/user/month","$9.99/user/month","$4,995/month"], ans: 2, exp: "Power BI Pro is $9.99 per user per month. Power BI Desktop is free, and Power BI Premium is $4,995/month." },
+  { q: "What is the goal of Microsoft Fabric?", opts: ["To replace all Microsoft Office products","To enable professionals to unlock the potential of data for the era of AI","To create a new programming language","To compete with Google Cloud exclusively"], ans: 1, exp: "The goal of Microsoft Fabric is to enable business and data professionals to unlock the potential of their data for the era of Artificial Intelligence." },
+  { q: "How many user types are identified for Power BI?", opts: ["2","3","4","5"], ans: 2, exp: "There are 4 types: Analysts, Business Users, IT Professionals, and Developers." },
+  { q: "Which Power BI component visualizes Geo-spatial data in a 3D model?", opts: ["Power View","Power Pivot","Power Map","Power Query"], ans: 2, exp: "Power Map comes with tools to visualize Geo-spatial data or information in the 3D model in a map." },
+  { q: "What is the key difference between Data Science and Data Analytics?", opts: ["Data science is more expensive than analytics","Data science builds/structures datasets; analytics analyzes data to answer questions","Data analytics uses more programming than data science","They are the same thing"], ans: 1, exp: "Data science is the process of building, cleaning, and structuring datasets. Data analytics is the process of analyzing data to answer questions and extract insights." },
+  { q: "How many steps are in the Data Lifecycle?", opts: ["4","6","8","10"], ans: 2, exp: "The data lifecycle has 8 steps: Generation, Collection, Processing, Storage, Management, Analysis, Visualization, and Interpretation." },
+  { q: "What does PII stand for in Data Privacy?", opts: ["Personal Information Index","Personally Identifiable Information","Private and Indexed Information","Protected Individual Identity"], ans: 1, exp: "PII stands for Personally Identifiable Information — any information that can be linked to a specific individual (e.g., full name, SSN, address)." },
+  { q: "Which of these is NOT a threat to Data Integrity?", opts: ["Human Error","Regular Data Backups","Cybersecurity Breaches","Collection Error"], ans: 1, exp: "Regular data backups help preserve integrity. The 4 threats are: Human Error, Inconsistencies Across Formats, Collection Error, and Cybersecurity/Internal Breaches." },
+  { q: "According to the slide content, data science is best described as a _____ to data analytics.", opts: ["Replacement","Competitor","Precursor","Successor"], ans: 2, exp: "Data science is described as a precursor to data analytics — if your dataset isn't structured and cleaned, you can't draw accurate conclusions." },
+  { q: "What is Data Wrangling?", opts: ["Visualizing data using charts","The process of cleaning raw data in preparation for analysis","Writing machine learning algorithms","Sharing reports with stakeholders"], ans: 1, exp: "Data wrangling is the process of cleaning raw data — identifying/resolving mistakes, filling missing data, and organizing it into an understandable format." },
+  { q: "Which is the FIRST step in the Data-Driven Decision-Making Framework (Harvard)?", opts: ["Wrangle Data","Create Visualizations","Understand the Business Problem","Generate Hypotheses"], ans: 2, exp: "Step 1 is 'Understand the Business Problem' — what are you looking to understand or accomplish?" },
+  { q: "In business, which Data Analytics use involves analyzing lead-to-customer conversion rates?", opts: ["Budgeting and Forecasting","Risk Management","Marketing and Sales","Product Development"], ans: 2, exp: "Marketing and Sales analytics involves understanding key metrics like lead-to-customer conversion rate to identify the number of leads needed to fill the sales pipeline." },
+  { q: "What are the 3 key questions of Data Privacy according to Harvard's Prof. Dustin Tingley?", opts: ["Who, What, When","What is collected, How stored, Who can access","Where, Why, How","Purpose, Method, Audience"], ans: 1, exp: "The 3 questions of data privacy are: (1) What data is collected? (2) How is the data stored? (3) Who can access the data?" },
+  { q: "Which of these is a popular Data Visualization tool mentioned in the slides?", opts: ["Visual Studio Code","Tableau","MongoDB","GitHub"], ans: 1, exp: "Tableau is listed as a popular data visualization tool. Others mentioned include Microsoft Excel, Power BI, Google Charts, Zoho Analytics, Data Wrapper, and Infogram." }
+];
+
+let answered = [];
+let score = 0;
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  answered = new Array(quizData.length).fill(false);
+  score = 0;
+
+  quizData.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.id = `qcard-${i}`;
+
+    const qDiv = document.createElement('div');
+    qDiv.className = 'quiz-q';
+    qDiv.innerHTML = `<span>Q${i+1}</span>${item.q}`;
+
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'quiz-opts';
+    item.opts.forEach((opt, j) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.textContent = `${String.fromCharCode(65+j)}. ${opt}`;
+      btn.onclick = () => handleAnswer(i, j, item.ans, item.exp);
+      optsDiv.appendChild(btn);
+    });
+
+    const feedback = document.createElement('div');
+    feedback.className = 'quiz-feedback';
+    feedback.id = `feedback-${i}`;
+
+    card.appendChild(qDiv);
+    card.appendChild(optsDiv);
+    card.appendChild(feedback);
+    container.appendChild(card);
+  });
+
+  const progressDiv = document.createElement('div');
+  progressDiv.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;color:var(--muted)"><span id="prog-txt">0 / ${quizData.length} answered</span><span id="score-live">Score: 0</span></div><div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>`;
+  container.insertBefore(progressDiv, container.firstChild);
+
+  document.getElementById('quiz-score').style.display = 'none';
+}
+
+function handleAnswer(qi, selected, correct, exp) {
+  if (answered[qi]) return;
+  answered[qi] = true;
+
+  const card = document.getElementById(`qcard-${qi}`);
+  const opts = card.querySelectorAll('.quiz-opt');
+  opts.forEach((btn, j) => {
+    btn.classList.add('disabled');
+    if (j === correct) btn.classList.add('correct');
+    else if (j === selected && selected !== correct) btn.classList.add('wrong');
+  });
+
+  const feedback = document.getElementById(`feedback-${qi}`);
+  const isCorrect = selected === correct;
+  if (isCorrect) score++;
+
+  feedback.style.display = 'block';
+  feedback.style.borderLeftColor = isCorrect ? 'var(--mint)' : 'var(--rose)';
+  feedback.innerHTML = `<strong>${isCorrect ? '✓ Correct!' : '✗ Incorrect.'}</strong> ${exp}`;
+
+  const totalAnswered = answered.filter(Boolean).length;
+  document.getElementById('prog-txt').textContent = `${totalAnswered} / ${quizData.length} answered`;
+  document.getElementById('score-live').textContent = `Score: ${score}`;
+  document.getElementById('prog-fill').style.width = `${(totalAnswered / quizData.length) * 100}%`;
+
+  if (totalAnswered === quizData.length) {
+    const scoreEl = document.getElementById('quiz-score');
+    scoreEl.style.display = 'block';
+    document.getElementById('score-num').textContent = `${score}/${quizData.length}`;
+    const pct = (score / quizData.length) * 100;
+    let msg = pct === 100 ? '🏆 Perfect score! Outstanding mastery!' : pct >= 80 ? '🎉 Excellent! You know this material well.' : pct >= 60 ? '👍 Good job! Review the sections you missed.' : '📚 Keep studying — review the notes and try again!';
+    document.getElementById('score-msg').textContent = msg;
+    scoreEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+function resetQuiz() {
+  buildQuiz();
+  window.scrollTo({ top: document.getElementById('quiz').offsetTop - 80, behavior: 'smooth' });
+}
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleColl(btn) {
+  btn.classList.toggle('open');
+  const body = btn.nextElementSibling;
+  body.style.display = body.style.display === 'block' ? 'none' : 'block';
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
